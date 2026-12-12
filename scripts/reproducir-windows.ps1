@@ -22,6 +22,10 @@ if ($LASTEXITCODE -ne 0) { throw "cargo build --release fallo con codigo $LASTEX
 $selftest = (& .\target\release\fractal-learner.exe selftest 2>&1) -join "`n"
 if ($LASTEXITCODE -ne 0) { throw "selftest fallo con codigo $LASTEXITCODE" }
 $version = (& .\target\release\fractal-learner.exe --version 2>&1) -join "`n"
+$corpus = Join-Path $root "data/dominio-publico.txt"
+$corpusHash = (Get-FileHash -Algorithm SHA256 $corpus).Hash.ToLower()
+$corpusEsperado = "82c8ae3da93f181d6be278d3aea7414d645f5141fdf471eb1bb3352a2242daa0"
+if ($corpusHash -ne $corpusEsperado) { throw "el corpus no tiene el SHA-256 esperado: $corpusHash (posible conversion CRLF)" }
 $ref = Join-Path $root "referencia-dominio-publico/athena/trayectoria.tsv"
 $refHash = (Get-FileHash -Algorithm SHA256 $ref).Hash.ToLower()
 
@@ -61,6 +65,9 @@ cargo build --release
 SHA256 de la salida (Get-FileHash -Algorithm SHA256):
 $trHash  $tr
 $coHash  $co
+
+Corpus:
+$corpusHash  $corpus (esperado, sin conversion CRLF)
 
 Referencia:
 $refHash  $ref

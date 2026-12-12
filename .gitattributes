@@ -1,0 +1,3 @@
+* text=auto eol=lf
+data/dominio-publico.txt -text
+referencia-dominio-publico/** -text
